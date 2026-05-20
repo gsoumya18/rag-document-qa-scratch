@@ -30,7 +30,7 @@ User uploads PDF
        ↓
 Text extracted → Split into chunks
        ↓
-Chunks converted to vector embeddings (OpenAI)
+Chunks converted to vector embeddings (all-MiniLM-L6-v2)
        ↓
 Embeddings stored in ChromaDB vector store
        ↓
@@ -51,7 +51,7 @@ Answer returned to user
 |---|---|
 | Backend | Python, FastAPI, Uvicorn |
 | Vector Store | ChromaDB |
-| Embeddings | OpenAI Embeddings API |
+| Embeddings | sentence-transformers (all-MiniLM-L6-v2, runs locally, free) |
 | LLM | OpenAI GPT API |
 | PDF Processing | PyMuPDF |
 | Frontend | HTML, CSS, JavaScript |
@@ -62,7 +62,7 @@ Answer returned to user
 
 ```bash
 # Install dependencies
-pip install fastapi uvicorn chromadb openai pymupdf python-dotenv
+pip install fastapi uvicorn chromadb openai pymupdf python-dotenv sentence-transformers
 
 # Add your OpenAI API key
 echo "OPENAI_API_KEY=your_key_here" > .env
@@ -71,7 +71,7 @@ echo "OPENAI_API_KEY=your_key_here" > .env
 uvicorn main:app --reload
 ```
 
-Visit `http://127.0.0.1:8000` to use the app.
+Visit `http://127.0.0.1:8000` to use the app.  
 API docs at `http://127.0.0.1:8000/docs`
 
 ---
@@ -107,14 +107,14 @@ rag-document-qa-scratch/
 - Multi-document support — query across multiple PDFs
 - Chat history — maintain context across questions
 - Source citations — show exact page and paragraph
-- Local embeddings — replace OpenAI with HuggingFace (free, fully private)
+- LangChain integration — cleaner retrieval pipeline
 - Docker deployment — containerize for cloud
 
 ---
 
 ## Author
 
-**Soumya Reddy Gaddam**
+**Soumya Reddy Gaddam**  
 Data Engineer | AWS Certified | MSCS @ UNC Charlotte
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/gsred)
